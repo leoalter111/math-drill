@@ -153,6 +153,61 @@ svg {
   letter-spacing: 0.18em;
 }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.notebook-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.72);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  backdrop-filter: blur(8px);
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.notebook-trigger:hover {
+  border-color: rgba(15, 91, 87, 0.4);
+  color: var(--accent);
+}
+
+.notebook-trigger.has-items {
+  border-color: #cfe0da;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.notebook-trigger-label {
+  white-space: nowrap;
+}
+
+.notebook-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #ece7db;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook-trigger.has-items .notebook-badge {
+  background: var(--accent);
+  color: #fffdf8;
+}
+
 .stats {
   display: flex;
   align-items: center;
@@ -543,6 +598,21 @@ body[data-view="practice"] .filter-card {
   font-size: 19px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.done-note {
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.done-note b {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .pulse {
@@ -1427,6 +1497,260 @@ body[data-view="practice"] .filter-card {
 }
 
 /* ------------------------------------------------------------------ toast */
+body.no-scroll {
+  overflow: hidden;
+}
+
+.notebook-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(24, 29, 27, 0.42);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.notebook-backdrop.is-open {
+  opacity: 1;
+}
+
+.notebook {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 71;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 100%);
+  height: 100vh;
+  background: var(--paper);
+  box-shadow: -24px 0 60px -34px rgba(0, 0, 0, 0.55);
+  transform: translateX(102%);
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+
+.notebook.is-open {
+  transform: translateX(0);
+}
+
+.notebook-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 24px 24px 14px;
+}
+
+.notebook-kicker {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.notebook-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fffefa;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.notebook-summary {
+  padding: 0 24px 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.notebook-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 16px 20px 20px;
+}
+
+.notebook-empty {
+  margin: auto;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.notebook-empty-mark {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 12px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+.notebook-empty strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.notebook-empty p {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.notebook-item {
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffefa;
+}
+
+.notebook-item.is-mastered {
+  background: #f7f4ec;
+  opacity: 0.7;
+}
+
+.notebook-item-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.notebook-chapter {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 10.5px;
+}
+
+.notebook-type {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f3f1ea;
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.notebook-state {
+  margin-left: auto;
+  color: var(--red);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.notebook-item.is-mastered .notebook-state {
+  color: var(--green);
+}
+
+.notebook-preview {
+  position: relative;
+  max-height: 86px;
+  margin: 9px 0 7px;
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.notebook-preview::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 16px;
+  background: linear-gradient(transparent, #fffefa);
+  pointer-events: none;
+}
+
+.notebook-item.is-mastered .notebook-preview::after {
+  background: linear-gradient(transparent, #f7f4ec);
+}
+
+.notebook-preview p {
+  margin: 0 0 4px;
+}
+
+.notebook-preview .math-block {
+  margin: 2px 0;
+}
+
+.notebook-preview .katex {
+  font-size: 0.96em;
+}
+
+.notebook-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--faint);
+  font-size: 10.5px;
+}
+
+.notebook-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.notebook-actions .mini-btn {
+  border-color: var(--line-strong);
+  background: #fff;
+  color: var(--muted);
+}
+
+.notebook-actions .mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.notebook-actions .text-btn {
+  margin-left: auto;
+}
+
+.notebook-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.notebook-foot .btn-primary {
+  flex: 1;
+}
+
 .toast {
   position: fixed;
   left: 50%;
@@ -1475,9 +1799,41 @@ body[data-view="practice"] .filter-card {
     display: none;
   }
 
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .notebook-trigger {
+    padding: 7px 9px;
+  }
+
+  .notebook-trigger-label {
+    display: none;
+  }
+
   .stats {
     gap: 10px;
     padding: 6px 11px;
+  }
+
+  .notebook {
+    width: 100%;
+  }
+
+  .notebook-head {
+    padding: 20px 18px 12px;
+  }
+
+  .notebook-summary {
+    padding: 0 18px 12px;
+  }
+
+  .notebook-list {
+    padding: 14px 14px 18px;
+  }
+
+  .notebook-foot {
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
   }
 
   .stat b {
@@ -1784,6 +2140,9 @@ body[data-view="practice"] .filter-card {
 
 
 
+
+
+
 </style>
 </head>
 <body data-view="idle">
@@ -1793,10 +2152,17 @@ body[data-view="practice"] .filter-card {
       <span class="brand-mark" aria-hidden="true">∫</span>
       <span class="brand-copy"><strong>分析刷题</strong><small>ENGINEERING CALCULUS</small></span>
     </a>
-    <div class="stats" aria-label="练习统计">
-      <div class="stat"><b id="statAttempts">0</b><span>已练</span></div>
-      <i class="stat-divider" aria-hidden="true"></i>
-      <div class="stat"><b id="statCorrect">0</b><span>答对</span></div>
+    <div class="topbar-actions">
+      <button class="notebook-trigger" id="notebookBtn" type="button" aria-haspopup="dialog" aria-label="打开错题本">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg>
+        <span class="notebook-trigger-label">错题本</span>
+        <span class="notebook-badge" id="notebookCount">0</span>
+      </button>
+      <div class="stats" aria-label="练习统计">
+        <div class="stat"><b id="statAttempts">0</b><span>已练</span></div>
+        <i class="stat-divider" aria-hidden="true"></i>
+        <div class="stat"><b id="statCorrect">0</b><span>答对</span></div>
+      </div>
     </div>
   </header>
 
@@ -1816,7 +2182,7 @@ body[data-view="practice"] .filter-card {
       <button class="filter-summary" id="filterSummary" type="button" aria-expanded="true" aria-controls="filterBody">
         <span class="summary-kicker">筛选题库</span>
         <span class="summary-text" id="summaryText">范围：全部 · 章节：全部 · 难度：全部 · 类型：全部</span>
-        <span class="summary-count" id="summaryCount">150 题</span>
+        <span class="summary-count" id="summaryCount">150/150</span>
         <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
 
@@ -1854,8 +2220,10 @@ body[data-view="practice"] .filter-card {
 
         <div class="filter-foot">
           <div class="filter-foot-left">
-            <p class="match-line"><span class="pulse" aria-hidden="true"></span>当前筛选下共 <b id="matchCount">150</b> 道题</p>
+            <p class="match-line"><span class="pulse" aria-hidden="true"></span>当前筛选下未做 <b id="matchCount">150</b> 道题</p>
+            <span class="done-note">已做 <b id="doneCount">0</b> 题</span>
             <button class="text-btn" id="resetFilters" type="button">重置筛选</button>
+            <button class="text-btn" id="resetSeen" type="button">清空已做</button>
           </div>
           <button class="btn btn-primary draw-btn" id="drawBtn" type="button">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.2"/><circle cx="8.4" cy="8.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="8.4" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.4" cy="15.6" r="1" fill="currentColor" stroke="none"/><circle cx="15.6" cy="15.6" r="1" fill="currentColor" stroke="none"/></svg>
@@ -1931,6 +2299,22 @@ body[data-view="practice"] .filter-card {
     <p class="footer-right"><button class="text-btn" id="clearStats" type="button">清空练习记录</button></p>
   </footer>
 </div>
+<div class="notebook-backdrop" id="notebookBackdrop" hidden></div>
+<aside class="notebook" id="notebook" role="dialog" aria-modal="true" aria-labelledby="notebookTitle" hidden>
+  <header class="notebook-head">
+    <div>
+      <p class="notebook-kicker">本次练习</p>
+      <h2 id="notebookTitle">错题本</h2>
+    </div>
+    <button class="icon-btn" id="closeNotebook" type="button" aria-label="关闭错题本">×</button>
+  </header>
+  <div class="notebook-summary" id="notebookSummary">共 0 道 · 未掌握 0 道</div>
+  <div class="notebook-list" id="notebookList"></div>
+  <footer class="notebook-foot">
+    <button class="btn btn-primary" id="practiceMistakes" type="button">开始练错题</button>
+    <button class="btn btn-ghost" id="clearNotebook" type="button">清空</button>
+  </footer>
+</aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2035,7 +2419,7 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
   function pickSimilar(questions, current, filters, seen, rng) {
     if (!current) return null;
     const pool = filterQuestions(questions, filters).filter(function (question) {
-      return question.id !== current.id;
+      return question.id !== current.id && (!seen || !seen.has(question.id));
     });
     if (!pool.length) return null;
 
@@ -2179,6 +2563,8 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     summaryCount: $("#summaryCount"),
     filterBody: $("#filterBody"),
     matchCount: $("#matchCount"),
+    doneCount: $("#doneCount"),
+    resetSeen: $("#resetSeen"),
     drawBtn: $("#drawBtn"),
     filterTip: $("#filterTip"),
     resetFilters: $("#resetFilters"),
@@ -2211,9 +2597,19 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     heroChapters: $("#heroChapters"),
     heroLead: $("#heroLead"),
     heroTypes: $("#heroTypes"),
+    notebookBtn: $("#notebookBtn"),
+    notebookCount: $("#notebookCount"),
+    notebookBackdrop: $("#notebookBackdrop"),
+    notebook: $("#notebook"),
+    closeNotebook: $("#closeNotebook"),
+    notebookSummary: $("#notebookSummary"),
+    notebookList: $("#notebookList"),
+    practiceMistakes: $("#practiceMistakes"),
+    clearNotebook: $("#clearNotebook"),
   };
 
   const STORAGE_KEY = "math-drill-v1";
+  const NOTEBOOK_KEY = "math-drill-notebook-v1";
   const DIFF_CLASS = { 简单: "simple", 中档: "medium", 困难: "hard" };
 
   const state = {
@@ -2228,8 +2624,11 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     selected: null,
     attemptCounted: false,
     correctCounted: false,
+    mistakeRecorded: false,
     stats: { attempts: 0, correct: 0 },
     seen: new Set(),
+    history: {},
+    notebook: [],
     collapsed: false,
     hintOpen: false,
   };
@@ -2247,12 +2646,33 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       const correct = Number(saved.correct);
       if (isFinite(attempts) && attempts >= 0) state.stats.attempts = Math.floor(attempts);
       if (isFinite(correct) && correct >= 0) state.stats.correct = Math.floor(correct);
-      if (Array.isArray(saved.seen)) {
-        const ids = new Set(BANK.questions.map(function (q) { return q.id; }));
-        saved.seen.forEach(function (id) {
-          if (ids.has(id)) state.seen.add(id);
+      const known = new Set(BANK.questions.map(function (q) { return q.id; }));
+      const now = new Date().toISOString();
+
+      if (saved.history && typeof saved.history === "object" && !Array.isArray(saved.history)) {
+        Object.keys(saved.history).forEach(function (id) {
+          if (!known.has(id)) return;
+          const item = saved.history[id] || {};
+          state.history[id] = {
+            count: Math.max(1, Number(item.count) || 1),
+            firstAt: item.firstAt || now,
+            lastAt: item.lastAt || now,
+          };
         });
       }
+
+      if (Array.isArray(saved.seen)) {
+        saved.seen.forEach(function (id) {
+          if (known.has(id)) state.seen.add(id);
+        });
+      }
+
+      Object.keys(state.history).forEach(function (id) { state.seen.add(id); });
+      state.seen.forEach(function (id) {
+        if (!state.history[id]) {
+          state.history[id] = { count: 1, firstAt: now, lastAt: now };
+        }
+      });
     } catch (error) {
       /* localStorage 不可用时静默跳过 */
     }
@@ -2264,10 +2684,21 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
         attempts: state.stats.attempts,
         correct: state.stats.correct,
         seen: Array.from(state.seen),
+        history: state.history,
       }));
     } catch (error) {
       /* 忽略 */
     }
+  }
+
+  function recordSeen(id) {
+    const now = new Date().toISOString();
+    state.seen.add(id);
+    const item = state.history[id] || { count: 0, firstAt: now, lastAt: now };
+    item.count += 1;
+    item.lastAt = now;
+    state.history[id] = item;
+    saveStorage();
   }
 
   function updateStats() {
@@ -2279,8 +2710,163 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     if (state.correctCounted) return;
     state.correctCounted = true;
     state.stats.correct += 1;
+    if (state.current) markMastered(state.current.id);
     updateStats();
     saveStorage();
+  }
+
+  /* --------------------------------------------------------------- notebook */
+
+  function loadNotebook() {
+    try {
+      const raw = window.sessionStorage.getItem(NOTEBOOK_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!Array.isArray(saved)) return;
+      const known = new Set(BANK.questions.map(function (q) { return q.id; }));
+      state.notebook = saved.filter(function (entry) {
+        return entry && known.has(entry.id);
+      }).map(function (entry) {
+        return {
+          id: entry.id,
+          wrongCount: Math.max(1, Number(entry.wrongCount) || 1),
+          lastWrongAt: entry.lastWrongAt || new Date().toISOString(),
+          mastered: Boolean(entry.mastered),
+        };
+      });
+    } catch (error) {
+      /* sessionStorage 不可用时只保存在内存 */
+    }
+  }
+
+  function saveNotebook() {
+    try {
+      window.sessionStorage.setItem(NOTEBOOK_KEY, JSON.stringify(state.notebook));
+    } catch (error) {
+      /* 忽略 */
+    }
+  }
+
+  function notebookEntry(id) {
+    return state.notebook.filter(function (item) { return item.id === id; })[0];
+  }
+
+  function recordMistake(question) {
+    if (!question) return;
+    const now = new Date().toISOString();
+    let entry = notebookEntry(question.id);
+    if (entry) {
+      entry.wrongCount += 1;
+      entry.lastWrongAt = now;
+      entry.mastered = false;
+    } else {
+      state.notebook.push({
+        id: question.id,
+        wrongCount: 1,
+        lastWrongAt: now,
+        mastered: false,
+      });
+    }
+    saveNotebook();
+    renderNotebookBadge();
+    if (!els.notebook.hidden) renderNotebook();
+  }
+
+  function markMastered(id) {
+    const entry = notebookEntry(id);
+    if (!entry || entry.mastered) return;
+    entry.mastered = true;
+    saveNotebook();
+    renderNotebookBadge();
+    if (!els.notebook.hidden) renderNotebook();
+  }
+
+  function renderNotebookBadge() {
+    const count = state.notebook.length;
+    els.notebookCount.textContent = String(count);
+    els.notebookBtn.classList.toggle("has-items", count > 0);
+    els.notebookBtn.setAttribute("aria-label", "打开错题本，本次练习共 " + count + " 道错题");
+  }
+
+  function formatNotebookTime(value) {
+    try {
+      return new Date(value).toLocaleString("zh-CN", {
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function renderNotebook() {
+    const total = state.notebook.length;
+    const unmastered = state.notebook.filter(function (entry) { return !entry.mastered; }).length;
+    els.notebookSummary.textContent = "共 " + total + " 道 · 未掌握 " + unmastered + " 道";
+    els.practiceMistakes.disabled = unmastered === 0;
+    els.practiceMistakes.textContent = unmastered === 0 ? "暂无未掌握错题" : "开始练错题";
+    els.clearNotebook.disabled = total === 0;
+
+    if (!total) {
+      els.notebookList.innerHTML =
+        '<div class="notebook-empty"><div class="notebook-empty-mark">✓</div>' +
+        '<strong>本次练习还没有错题</strong><p>做错的题会自动记录在这里。</p></div>';
+      return;
+    }
+
+    const sorted = state.notebook.slice().sort(function (a, b) {
+      if (a.mastered !== b.mastered) return a.mastered ? 1 : -1;
+      return new Date(b.lastWrongAt) - new Date(a.lastWrongAt);
+    });
+
+    els.notebookList.innerHTML = sorted.map(function (entry) {
+      const question = BANK.questions.filter(function (q) { return q.id === entry.id; })[0];
+      if (!question) return "";
+      return '<article class="notebook-item' + (entry.mastered ? " is-mastered" : "") +
+        '" data-id="' + escapeHtml(entry.id) + '">' +
+        '<div class="notebook-item-top">' +
+        '<span class="notebook-chapter">' + escapeHtml(question.chapter) + "</span>" +
+        '<span class="notebook-type">' + escapeHtml(question.type) + "</span>" +
+        '<span class="notebook-state">' + (entry.mastered ? "已掌握" : "错 " + entry.wrongCount + " 次") + "</span>" +
+        "</div>" +
+        '<div class="notebook-preview">' + question.stemHtml + "</div>" +
+        '<div class="notebook-meta"><span>考点 · ' + escapeHtml(question.point) + "</span><span>" +
+        escapeHtml(formatNotebookTime(entry.lastWrongAt)) + "</span></div>" +
+        '<div class="notebook-actions">' +
+        '<button class="mini-btn" type="button" data-nb-action="retry" data-id="' + escapeHtml(entry.id) + '">再做一次</button>' +
+        '<button class="mini-btn" type="button" data-nb-action="master" data-id="' + escapeHtml(entry.id) + '">' +
+        (entry.mastered ? "标记未掌握" : "标记已掌握") + "</button>" +
+        '<button class="text-btn" type="button" data-nb-action="remove" data-id="' + escapeHtml(entry.id) + '">移除</button>' +
+        "</div></article>";
+    }).join("");
+  }
+
+  let notebookCloseTimer = null;
+
+  function openNotebook() {
+    renderNotebook();
+    window.clearTimeout(notebookCloseTimer);
+    els.notebook.hidden = false;
+    els.notebookBackdrop.hidden = false;
+    document.body.classList.add("no-scroll");
+    window.requestAnimationFrame(function () {
+      els.notebook.classList.add("is-open");
+      els.notebookBackdrop.classList.add("is-open");
+    });
+    els.closeNotebook.focus();
+  }
+
+  function closeNotebook() {
+    els.notebook.classList.remove("is-open");
+    els.notebookBackdrop.classList.remove("is-open");
+    document.body.classList.remove("no-scroll");
+    notebookCloseTimer = window.setTimeout(function () {
+      els.notebook.hidden = true;
+      els.notebookBackdrop.hidden = true;
+    }, 260);
+    els.notebookBtn.focus();
   }
 
   /* ------------------------------------------------------------------ misc */
@@ -2341,16 +2927,24 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
   }
 
   function updateFilterMeta() {
-    const total = totalQuestions();
-    els.matchCount.textContent = String(total);
-    els.summaryCount.textContent = total + " 题";
+    const filtered = Core.filterQuestions(BANK.questions, state.filters);
+    const total = filtered.length;
+    const remaining = filtered.filter(function (question) { return !state.seen.has(question.id); }).length;
+    els.matchCount.textContent = String(remaining);
+    els.summaryCount.textContent = remaining + "/" + total;
+    els.doneCount.textContent = String(state.seen.size);
+    els.resetSeen.disabled = state.seen.size === 0;
+    els.resetSeen.hidden = state.seen.size === 0;
     els.summaryText.textContent =
       "范围：" + Core.selectionLabel(state.filters, "scope", BANK.scopes) +
       " · 章节：" + Core.selectionLabel(state.filters, "chapter", BANK.chapters) +
       " · 难度：" + Core.selectionLabel(state.filters, "difficulty", BANK.difficulties) +
       " · 类型：" + Core.selectionLabel(state.filters, "type", BANK.types);
-    els.filterTip.hidden = total !== 0;
-    els.drawBtn.disabled = total === 0;
+    els.filterTip.hidden = remaining !== 0;
+    els.filterTip.textContent = total === 0
+      ? "这组筛选下暂时没有题目，试着放宽一个条件。"
+      : "这组筛选下的题目都做过了，可以放宽条件，或清空已做记录。";
+    els.drawBtn.disabled = remaining === 0;
   }
 
   function resetFilters() {
@@ -2367,19 +2961,19 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
   /* --------------------------------------------------------------- question */
 
   function drawQuestion() {
-    const pool = Core.filterQuestions(BANK.questions, state.filters);
-    if (!pool.length) {
+    const filtered = Core.filterQuestions(BANK.questions, state.filters);
+    if (!filtered.length) {
       toast("当前筛选下没有题目，请先放宽条件");
       return;
     }
-    if (pool.length === 1 && state.current && pool[0].id === state.current.id) {
-      toast("当前筛选下只有这一道题");
+    const pool = filtered.filter(function (question) {
+      return !state.seen.has(question.id) && (!state.current || question.id !== state.current.id);
+    });
+    if (!pool.length) {
+      toast("当前筛选下的题目都做过了，可以放宽条件或清空已做记录");
       return;
     }
-    const next = Core.pickRandom(pool, {
-      excludeId: state.current ? state.current.id : null,
-      seen: state.seen,
-    });
+    const next = Core.pickRandom(pool);
     if (!next) return;
     loadQuestion(next);
   }
@@ -2391,9 +2985,10 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     state.selected = null;
     state.attemptCounted = false;
     state.correctCounted = false;
+    state.mistakeRecorded = false;
     state.hintOpen = false;
-    state.seen.add(question.id);
-    saveStorage();
+    recordSeen(question.id);
+    els.questionCard.setAttribute("data-question-id", question.id);
 
     document.body.dataset.view = "practice";
     els.stage.hidden = false;
@@ -2433,6 +3028,7 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       els.stage.classList.remove("is-entering");
     }, 520);
 
+    updateFilterMeta();
     scrollToStage(options.instant);
   }
 
@@ -2565,6 +3161,10 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     state.answered = true;
     state.stats.attempts += 1;
     if (status === "correct") countCorrect();
+    if (status === "wrong" || status === "unit" || status === "unknown" || status === "solution-skip") {
+      recordMistake(question);
+      state.mistakeRecorded = true;
+    }
     updateStats();
     saveStorage();
 
@@ -2691,14 +3291,20 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
 
   function nextQuestion() {
     if (!state.current) return;
-    const pool = Core.filterQuestions(BANK.questions, state.filters).filter(function (question) {
+    const filtered = Core.filterQuestions(BANK.questions, state.filters);
+    const others = filtered.filter(function (question) {
       return question.id !== state.current.id;
     });
+    const pool = others.filter(function (question) {
+      return !state.seen.has(question.id);
+    });
     if (!pool.length) {
-      toast("当前筛选下没有其他题目，可以试试「再做一道相似题」或放宽筛选");
+      toast(others.length
+        ? "当前筛选下未做过的其他题目已经没有了，可以清空已做记录或放宽筛选"
+        : "当前筛选下没有其他题目，可以试试「再做一道相似题」或放宽筛选");
       return;
     }
-    const question = Core.pickRandom(pool, { seen: state.seen });
+    const question = Core.pickRandom(pool);
     if (!question) return;
     loadQuestion(question);
   }
@@ -2707,7 +3313,13 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
     if (!state.current) return;
     const picked = Core.pickSimilar(BANK.questions, state.current, state.filters, state.seen);
     if (!picked) {
-      toast("当前筛选下暂无其他相似题，试试放宽一个筛选条件");
+      const filtered = Core.filterQuestions(BANK.questions, state.filters);
+      const unseen = filtered.filter(function (question) {
+        return question.id !== state.current.id && !state.seen.has(question.id);
+      });
+      toast(filtered.length > 1 && unseen.length === 0
+        ? "当前筛选下的题目都做过了，可以清空已做记录或放宽筛选"
+        : "当前筛选下暂无其他相似题，试试放宽一个筛选条件");
       return;
     }
     loadQuestion(picked.question);
@@ -2723,6 +3335,67 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
   /* ------------------------------------------------------------------ events */
 
   function bindEvents() {
+    els.notebookBtn.addEventListener("click", openNotebook);
+    els.closeNotebook.addEventListener("click", closeNotebook);
+    els.notebookBackdrop.addEventListener("click", closeNotebook);
+    window.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !els.notebook.hidden) closeNotebook();
+    });
+
+    els.notebookList.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-nb-action]");
+      if (!button) return;
+      const id = button.getAttribute("data-id");
+      const action = button.getAttribute("data-nb-action");
+      if (action === "retry") {
+        const question = BANK.questions.filter(function (q) { return q.id === id; })[0];
+        if (question) {
+          closeNotebook();
+          loadQuestion(question);
+        }
+        return;
+      }
+      if (action === "master") {
+        const entry = notebookEntry(id);
+        if (!entry) return;
+        entry.mastered = !entry.mastered;
+        saveNotebook();
+        renderNotebook();
+        renderNotebookBadge();
+        return;
+      }
+      if (action === "remove") {
+        state.notebook = state.notebook.filter(function (entry) { return entry.id !== id; });
+        saveNotebook();
+        renderNotebook();
+        renderNotebookBadge();
+      }
+    });
+
+    els.practiceMistakes.addEventListener("click", function () {
+      const pool = state.notebook.filter(function (entry) { return !entry.mastered; })
+        .map(function (entry) {
+          return BANK.questions.filter(function (q) { return q.id === entry.id; })[0];
+        }).filter(Boolean);
+      if (!pool.length) {
+        toast("错题本里暂无未掌握的题目");
+        return;
+      }
+      const question = pool[Math.floor(Math.random() * pool.length)];
+      closeNotebook();
+      loadQuestion(question);
+    });
+
+    els.clearNotebook.addEventListener("click", function () {
+      if (!state.notebook.length) return;
+      if (!window.confirm("清空本次练习的错题本？")) return;
+      state.notebook = [];
+      saveNotebook();
+      renderNotebook();
+      renderNotebookBadge();
+      toast("错题本已清空");
+    });
+
     els.filterSummary.addEventListener("click", function () {
       setCollapsed(!state.collapsed);
     });
@@ -2755,17 +3428,7 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       goHome();
     });
 
-    els.skipQuestionBtn.addEventListener("click", function () {
-      if (!state.current) return;
-      const pool = Core.filterQuestions(BANK.questions, state.filters).filter(function (question) {
-        return question.id !== state.current.id;
-      });
-      if (!pool.length) {
-        toast("当前筛选下没有其他题目");
-        return;
-      }
-      loadQuestion(Core.pickRandom(pool, { seen: state.seen }));
-    });
+    els.skipQuestionBtn.addEventListener("click", nextQuestion);
 
     els.filterJumpBtn.addEventListener("click", function () {
       setCollapsed(false);
@@ -2796,6 +3459,10 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       if (selfButton) {
         const yes = selfButton.getAttribute("data-self") === "yes";
         if (yes) countCorrect();
+        if (!yes && !state.mistakeRecorded) {
+          recordMistake(state.current);
+          state.mistakeRecorded = true;
+        }
         els.result.querySelectorAll("[data-self]").forEach(function (button) {
           button.disabled = true;
         });
@@ -2808,6 +3475,16 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       }
     });
 
+    els.resetSeen.addEventListener("click", function () {
+      if (!state.seen.size) return;
+      if (!window.confirm("清空已做题目记录？清空后这些题会重新出现在随机抽题中。")) return;
+      state.seen = new Set();
+      state.history = {};
+      saveStorage();
+      renderSelects();
+      toast("已清空已做题目记录");
+    });
+
     els.clearStats.addEventListener("click", function () {
       if (!window.confirm("确定清空本地练习记录吗？")) return;
       try {
@@ -2817,7 +3494,9 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
       }
       state.stats = { attempts: 0, correct: 0 };
       state.seen = new Set();
+      state.history = {};
       updateStats();
+      renderSelects();
       toast("练习记录已清空");
     });
   }
@@ -2859,9 +3538,11 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
 
   function init() {
     loadStorage();
+    loadNotebook();
     bindEvents();
     renderSelects();
     updateStats();
+    renderNotebookBadge();
 
     els.heroTotal.textContent = String(BANK.questions.length);
     els.heroChapters.textContent = String(BANK.chapters.length - 1);
@@ -2875,6 +3556,8 @@ window.__BANK__ = {"scopes":["全部","极限","导数与微分"],"chapters":["�
 
   init();
 })();
+
+
 
 
 
